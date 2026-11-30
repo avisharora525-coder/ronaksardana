@@ -1,0 +1,44 @@
+AJS TRADING PRO — TARGET MONITOR FIX
+
+WINDOWS 11:
+1. Stop the old app (CMD window: press Ctrl+C).
+2. Extract this ZIP into a NEW folder. Do not overwrite a running old folder.
+3. Copy .env.example to .env if .env does not exist. Keep real tokens only in .env; never upload it to GitHub.
+4. Set a private AJS_API_KEY (32+ characters for a public deployment); keep it secret.
+5. Keep UPSTOX_ACCESS_TOKEN only in local .env or the app Settings screen.
+6. Double-click START_AJS_TRADING.bat.
+7. Open http://localhost:3000. Press Ctrl+F5 once to load the updated scripts.
+
+TARGET / SL MONITOR:
+- B1 target and stop are checked against completed 5-minute candle HIGH/LOW after confirmation.
+- A target touch is still detected even if LTP reverses before the next refresh.
+- If target and SL are both touched in one 5-minute candle, app shows REVIEW REQUIRED; OHLC cannot prove which level was first.
+- This is a spot-price monitoring simulation, not a broker-side order or guaranteed fill.
+
+SAFETY:
+- Paper trading default ON.
+- Real trading OFF; automatic broker orders OFF.
+- Verify Upstox token, instrument keys and live quotes before relying on any status.
+
+
+V5 B1/B2/B3 RULES:
+- NIFTY 50 + BANK NIFTY: B1 SL HIT -> B2 opposite side; B2 SL HIT -> B3 original B1 side.
+- Target achieved -> sequence stops. SL and target in same 5m candle -> REVIEW REQUIRED; no next stage.
+- Stocks: only B1 is shown and enabled; B2/B3 are hidden/disabled.
+- Confirmed entry, SL and target remain locked.
+- All instrument cards show Range High/Low and Day High/Low.
+
+
+## Ranking order update
+- All 13 instruments (NIFTY, BANK NIFTY and 11 stocks) are now sorted in one unified ranked list; index cards are no longer pinned above stocks.
+- Priority 1: running trades, sorted by highest selected CALL/PUT score.
+- Priority 2: inside-range / waiting instruments, sorted by highest selected CALL/PUT score.
+- Priority 3: target-achieved completed trades.
+- Last: failed, SL HIT, invalidated and review-required instruments.
+- Score descending is applied within each group; score ties use directional CALL/PUT score gap, then instrument name.
+
+V13 UPDATE:
+- NIFTY, BANK NIFTY aur sabhi 11 stocks par B1/B2/B3 same sequence enabled hai.
+- Har stage ka apna W indicator aur E1/E2/E3 strip hai: SL/TSL upar, Entry beech mein, Target neeche.
+- B1 fail/SL/invalidation -> B2; B2 fail/SL/invalidation -> B3; B3 ke baad no fourth attempt.
+- Har stage fresh CALL ya PUT breakout/breakdown le sakta hai aur next completed 5-minute candle confirmation required hai.

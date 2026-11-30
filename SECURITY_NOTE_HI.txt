@@ -1,0 +1,4 @@
+SECURITY NOTE:
+Original uploaded ZIP mein .env file thi. Is corrected package se .env aur node_modules hata diye gaye hain.
+Apne purane .env ke secrets / Upstox access token ko public GitHub par kabhi upload na karein. Agar .env kabhi public repository mein push hua hai to token/API keys rotate karein.
+Setup: npm install, phir apni private .env file banayein (.env.example se), phir npm start.
